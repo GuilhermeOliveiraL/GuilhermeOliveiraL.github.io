@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="hx:mx-auto hx:flex hextra-max-page-width">
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" true) }}
+  <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-12">
+    <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:md:px-12">
+      <header class="home-intro">
+        <h1>Textos sobre software, engenharia de dados e o trabalho paciente de aprender tecnologias.</h1>
+      </header>
+      <section class="editorial-section" aria-labelledby="writing-title">
+        <h2 id="writing-title">Artigos</h2>
+        {{ range first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+          <article class="editorial-entry">
+            <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <div class="entry-meta">{{ .Date.Format "02 Jan 2006" }}</div>
+            <p class="entry-description">{{ .Description }}</p>
+          </article>
+        {{ end }}
+        <a class="section-link" href="{{ "writing/" | relURL }}">Ver todos os textos →</a>
+      </section>
+      <section class="editorial-section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projetos</h2>
+        {{ range where (where site.RegularPages "Section" "projects") "Params.featured" true }}
+          <article class="project-entry">
+            <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <p class="entry-description">{{ .Description }}</p>
+            <div class="entry-tags">
+              {{ partial "tags.html" (dict "context" .) }}
+              {{ with .Params.status }}<div>{{ . | title }}</div>{{ end }}
+            </div>
+          </article>
+        {{ end }}
+        <a class="section-link" href="{{ "projects/" | relURL }}">Ver todos os projetos →</a>
+      </section>
+    </main>
+  </article>
+</div>
+{{ end }}

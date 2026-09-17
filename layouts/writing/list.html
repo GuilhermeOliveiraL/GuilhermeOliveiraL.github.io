@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="hx:mx-auto hx:flex hextra-max-page-width">
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" true) }}
+  <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-12">
+    <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-10 hx:md:px-12">
+      <header class="editorial-intro"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+      {{ $pages := .RegularPages }}
+      {{ range $items := $pages.GroupByDate "2006" }}
+        <section class="archive-list" aria-labelledby="year-{{ $items.Key }}">
+          <h2 class="archive-year" id="year-{{ $items.Key }}">{{ $items.Key }}</h2>
+          {{ range $items.Pages.ByDate.Reverse }}
+            <article class="editorial-entry">
+              <div class="entry-date entry-meta">{{ .Date.Format "Jan 02" }}</div>
+              <div>
+                <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <p class="entry-description">{{ .Description }}</p>
+                {{ if .Params.tags }}<div class="entry-tags">{{ partial "tags.html" (dict "context" .) }}</div>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </section>
+      {{ end }}
+    </main>
+  </article>
+</div>
+{{ end }}

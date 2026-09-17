@@ -1,0 +1,11 @@
+<div class="site-footer-content">
+  <p class="site-footer-powered">
+    Com tecnologia
+    <a href="https://github.com/imfing/hextra" target="_blank" rel="noopener noreferrer">Hextra</a>
+    {{ partial "utils/icon.html" (dict "name" "hextra" "attributes" `class="site-footer-mark" aria-hidden="true"`) }}
+  </p>
+  <p class="site-footer-copyright">
+    © {{ now.Year }} Luís Guilherme Lopes — Todos os direitos reservados.
+    <a href="{{ site.Params.links.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </p>
+</div>

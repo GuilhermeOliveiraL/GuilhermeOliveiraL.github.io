@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="hx:mx-auto hx:flex hextra-max-page-width">
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" true) }}
+  <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-12">
+    <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-10 hx:md:px-12">
+      <header class="editorial-intro"><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+      {{ range .RegularPages.ByDate.Reverse }}
+        {{ $project := . }}
+        <article class="project-entry">
+          <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <p class="entry-description">{{ .Description }}</p>
+          <div class="entry-tags">
+            {{ partial "tags.html" (dict "context" .) }}
+            {{ with .Params.status }}<div>{{ . | title }} · {{ $project.Date.Format "2006" }}</div>{{ end }}
+          </div>
+        </article>
+      {{ end }}
+    </main>
+  </article>
+</div>
+{{ end }}
