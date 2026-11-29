@@ -70,7 +70,7 @@ menu:
 
 params:
   images:
-    - images/social-preview.png
+    - images/social-preview-42285f80.png
   description: "Textos sobre software, engenharia de dados e aprendizado técnico."
   links:
     github: "https://github.com/GuilhermeOliveiraL"
