@@ -43,7 +43,7 @@ menu:
     - name: Sobre Mim
       pageRef: /about
       weight: 3
-    - name: Search
+    - name: Busca
       weight: 4
       params:
         type: search

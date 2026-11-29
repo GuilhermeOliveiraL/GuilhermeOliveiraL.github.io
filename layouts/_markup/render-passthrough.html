@@ -1,2 +1,7 @@
-{{- /* Native MathML renders without a client script or an external stylesheet. */ -}}
-{{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block")) -}}
+{{- $block := eq .Type "block" -}}
+{{- $math := transform.ToMath .Inner (dict "output" "mathml" "displayMode" $block) -}}
+{{- if $block -}}
+  <div class="article-formula"><span class="article-formula-content">{{ $math }}</span></div>
+{{- else -}}
+  {{- $math -}}
+{{- end -}}

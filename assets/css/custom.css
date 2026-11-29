@@ -55,10 +55,15 @@ main :is(h1, h2, h3, h4, h5, h6, .entry-title) { color: var(--site-heading-color
   max-width: 100%;
   margin-inline: auto;
 }
-.article-content .katex:has(> math[display="block"]) {
-  display: block;
+.article-formula {
   margin-block: 1.5rem;
-  overflow-x: auto;
+  overflow-x: clip;
+  text-align: center;
+}
+.article-formula-content {
+  display: inline-block;
+  inline-size: max-content;
+  vertical-align: middle;
 }
 .archive-list .editorial-entry { display: grid; gap: 0.35rem; grid-template-columns: 5.5rem minmax(0, 1fr); }
 .archive-list .entry-date { padding-top: 0.15rem; }
