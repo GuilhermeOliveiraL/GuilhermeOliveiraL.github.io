@@ -1,30 +1,30 @@
 ---
 title: "Portal 156"
-description: "Análise dos chamados do SP156 e proposta de previsão semanal por distrito para apoiar o planejamento das equipes de abordagem social de São Paulo."
+description: "Análise dos chamados do SP156 e proposta de previsão de solicitações para apoiar o planejamento das equipes de abordagem social de São Paulo."
 date: 2026-09-16
 status: "active"
 tags:
-  - data-engineering
-  - geospatial
-  - python
+  - data-science
+  - machine-learning
+  - statistics
 repository: ""
 website: ""
 featured: true
 ---
 
-Um dos motivos para escrever sobre esse projeto é que ele foi a primeira parte do meu trabalho de graduação. E eu tirei uma nota consideravelmente boa (9), o que é uma conquista, considerando o nível de exigência da banca que me avaliou.
+Um dos motivos para escrever sobre esse projeto é que ele foi a primeira parte do meu trabalho de graduação. E eu tirei uma nota consideravelmente boa (9), o que é uma conquista, considerando o nível de exigência da banca que me avaliou. 
 
-A ideia surgiu porque eu e os meus colegas sempre tivemos interesse no tema "resolução de problemas urbanos com tecnologia", e utilizaríamos Ciência de Dados, por ser a nossa graduação.
+A ideia surgiu porque eu e os meus colegas sempre tivemos interesse no tema "resolução de problemas urbanos com tecnologia", e utilizaríamos Ciência de Dados, por ser a nossa graduação. 
 
 Então tentamos sair dos temas óbvios (apesar de suas relevâncias), como trânsito, filas de hospitais e segurança pública. Direcionamos a nossa atenção para temas de assistência social, pois é uma área com muito a explorar e muita pouca aplicação de soluções de dados no nosso país.
 
-Durante os dias de definição do tema, encontramos trabalhos de graduação de algumas faculdades de Nova York que buscavam investigar problemas de inconsistências de dados sobre pessoas em situação de rua, comparando dados de portais de atendimento com os levantamentos oficiais da prefeitura.
+Durante os dias de definição do tema, encontramos trabalhos de graduação de algumas faculdades de Nova York que buscavam investigar problemas de inconsistências de dados sobre pessoas em situação de rua, comparando dados de portais de atendimento com os levantamentos oficiais da prefeitura. 
 
 Foi um dos temas que mais nos chamou a atenção, mas a gente não queria fazer exatamente isso. Pensamos que, com os dados do SP156, o portal de atendimento da prefeitura de São Paulo, a gente podia apoiar as equipes de assistência social aqui em São Paulo que atuam no atendimento das pessoas em situação de rua do município.
 
 Mas como a gente faria exatamente isso?
 
----
+
 ## O projeto
 
 É importante começar explicando o que é o Serviço Especializado de Abordagem Social (SEAS) e o SP156:
@@ -41,7 +41,7 @@ A partir disso, surgiram as perguntas (bem delimitadas) que orientaram todo o pr
 
 **É possível prever quantas solicitações de assistência social serão registradas em cada distrito de São Paulo na próxima semana? E como esses dados poderiam ajudar no planejamento das equipes do SEAS?**
 
----
+
 ## O que os dados do SP156 nos revelaram?
 
 Primeiro, importamos os dados do portal e filtramos as solicitações que envolvem pessoas em situação de rua.
@@ -109,12 +109,12 @@ Pra mim, esse é um dos dados mais interessantes do ponto de vista social: **os 
 
 Por isso, decidimos utilizar o IPVS como variável complementar para o treinamento dos modelos, e também pra avaliá-los em contextos socioeconômicos diferentes.
 
----
+
 ## Como vamos prever as solicitações?
 
 Decidimos usar três abordagens com níveis diferentes de complexidade, e comparar elas no fim do treinamento.
 
-### Referências simples (baselines)
+#### Referências simples (baselines)
 
 Antes de utilizar algoritmos complexos e sofisticados, precisamos entender se eles conseguem superar previsões simples, baseadas no histórico.
 
@@ -122,7 +122,7 @@ Antes de utilizar algoritmos complexos e sofisticados, precisamos entender se el
 
 No exemplo acima, temos o histórico das últimas 4 semanas de um distrito, e queremos entender quantos chamados virão na próxima.
 
-Para isso, a primeira alternativa é definir como referência o valor da última semana, que foi 26.
+Para isso, a primeira alternativa é definir como referência o valor da última semana, que foi 26.  
 
 A segunda considera a média das últimas 4 semanas, chegando a 20 chamados.
 
@@ -140,13 +140,13 @@ A primeira opção será a **regressão de Poisson**, que estima a quantidade m�
 
 ![Ilustração da regressão de Poisson para prever contagens](img/regressao-de-poisson.png)
 
-Caso essa variabilidade seja maior que a média (o que é chamado de sobredispersão), vamos optar pela Regressão Binomial Negativa, que possui um parâmetro adicional para lidar com essa diferença.
+Caso a essa variabilidade seja maior que a média (o que é chamado de sobredispersão), vamos optar pela Regressão Binomial Negativa, que possui um parâmetro adicional para lidar com essa diferença.
 
 ![Ilustração da regressão binomial negativa para contagens com sobredispersão](img/regressao-binomial-negativa.png)
 
 ### Machine Learning
 
-Vamos testar um modelo de Machine Learning chamado XGBoost.
+Vamos testar um modelo de Machine Learning chamado XGBoost. 
 
 Ele funciona construindo árvores de decisão sequencialmente, com cada nova árvore acrescentando uma contribuição para a previsão, tentando corrigir os erros das previsões anteriores.
 
@@ -182,7 +182,7 @@ $$
 
 Isso significa que o modelo errou, em média, 4 solicitações por distrito naquela semana.
 
-Também vamos calcular o **erro médio com sinal (ME)**. Para cada observação, subtraímos o valor observado do previsto: um ME negativo indica tendência de subestimar a demanda e um ME positivo indica tendência de superestimá-la. No exemplo:
+Também vamos calcular o **erro médio com sinal,** que vai permitir identificar a tendência de superestimar ou subestimar a demanda:
 
 $$
 ME = \frac{-7+3+2}{3} = \frac{-2}{3} \approx -0{,}67
@@ -197,10 +197,9 @@ Então, os resultados desse exemplo são:
 
 No contexto do nosso projeto, identificar uma tendência de subestimação é relevante, pois queremos evitar que as equipes do SEAS planejem sua atuação considerando uma demanda inferior à que será registrada.
 
----
 ## Conclusão
 
-Uma das coisas que achei mais interessantes durante o desenvolvimento desse projeto foi ver a transformação da nossa ideia em um relato técnico, que agora está bem mais robusto e "fundamentado".
+Uma das coisas que achei mais interessantes durante o desenvolvimento desse projeto foi ver a transformação da nossa ideia em um relato técnico, que agora está bem mais robusto e "fundamentado". 
 
 É divertido estressar o planejamento de um projeto durante seis meses sem a necessidade de executar ainda, sinto que perdemos um pouco dessa liberdade com nossas culturas ágeis. E fico ansioso pra saber quais dificuldades vamos enfrentar na aplicação disso tudo.
 
