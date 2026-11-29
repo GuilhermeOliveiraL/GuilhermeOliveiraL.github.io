@@ -1,1 +1,25 @@
-<link rel="alternate" type="application/rss+xml" title="Textos de Luís Guilherme Lopes" href="{{ "writing/index.xml" | absURL }}">
+{{- $hasWriting := partial "section-pages.html" "writing" -}}
+{{- if $hasWriting }}
+  <link rel="alternate" type="application/rss+xml" title="Textos de Luís Guilherme Lopes" href="{{ "writing/index.xml" | absURL }}">
+{{- end }}
+<style>
+  {{- range slice "writing" "projects" }}
+    {{- $desktopLink := . | relLangURL -}}
+    {{- $mobileLink := printf "%s/" . | relLangURL }}
+    {{- if not (partial "section-pages.html" .) }}
+      .hextra-nav-container a[href="{{ $desktopLink }}"],
+      .hextra-sidebar-container li:has(> .hextra-sidebar-item > a[href="{{ $mobileLink }}"]) {
+        display: none !important;
+      }
+    {{- else }}
+      .hextra-sidebar-container .hextra-sidebar-item:has(> a[href="{{ $mobileLink }}"]) > button {
+        display: none;
+      }
+    {{- end }}
+  {{- end }}
+  {{- if not $hasWriting }}
+    .hextra-nav-container a[href$="/writing/index.xml"] {
+      display: none !important;
+    }
+  {{- end }}
+</style>

@@ -13,6 +13,12 @@ markup:
   goldmark:
     renderer:
       unsafe: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$']]
+          inline: [['$', '$']]
   highlight:
     noClasses: false
   tableOfContents:
@@ -51,9 +57,14 @@ menu:
       weight: 6
       params:
         icon: github
+    - name: LinkedIn
+      url: "https://br.linkedin.com/in/luis-guilherme-lopes-705340207"
+      weight: 7
+      params:
+        icon: linkedin
     - name: RSS
       url: /writing/index.xml
-      weight: 7
+      weight: 8
       params:
         icon: rss
 

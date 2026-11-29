@@ -1,0 +1,2 @@
+{{- /* Native MathML renders without a client script or an external stylesheet. */ -}}
+{{- transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block")) -}}
