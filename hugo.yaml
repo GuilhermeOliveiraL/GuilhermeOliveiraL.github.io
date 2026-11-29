@@ -1,5 +1,5 @@
 baseURL: "/"
-title: "Lu�s Guilherme Lopes"
+title: "Luís Guilherme Lopes"
 languageCode: "pt-BR"
 defaultContentLanguage: "pt-br"
 enableRobotsTXT: true
@@ -69,7 +69,7 @@ menu:
         icon: rss
 
 params:
-  description: "Textos sobre software, engenharia de dados e aprendizado t�cnico."
+  description: "Textos sobre software, engenharia de dados e aprendizado técnico."
   links:
     github: "https://github.com/GuilhermeOliveiraL"
     linkedin: "https://br.linkedin.com/in/luis-guilherme-lopes-705340207"
