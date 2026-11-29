@@ -1,3 +1,4 @@
+{{- partialCached "publish-social-preview.html" .Site.Home .Site.Language.Lang -}}
 {{- $hasWriting := partial "section-pages.html" "writing" -}}
 {{- if $hasWriting }}
   <link rel="alternate" type="application/rss+xml" title="Textos de Luís Guilherme Lopes" href="{{ "writing/index.xml" | absURL }}">

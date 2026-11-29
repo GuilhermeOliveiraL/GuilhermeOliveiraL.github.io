@@ -1,0 +1,13 @@
+{{- $base := resources.Get "images/social-preview-base.png" -}}
+{{- $regular := resources.Get "fonts/social-preview/PTSerif-Regular.ttf" -}}
+{{- $bold := resources.Get "fonts/social-preview/PTSerif-Bold.ttf" -}}
+{{- $domain := (urls.Parse .Permalink).Hostname | default "guilhermeoliveiral.github.io" -}}
+
+{{- $title := images.Text .Title (dict "font" $bold "size" 90 "color" "#1b241f" "x" 84 "y" 164) -}}
+{{- $description := images.Text .Description (dict "font" $regular "size" 33 "linespacing" 9 "color" "#535851" "x" 84 "y" 329) -}}
+{{- $address := images.Text $domain (dict "font" $regular "size" 26 "color" "#1c4435" "x" 84 "y" 559) -}}
+{{- $author := images.Text "Luís Guilherme" (dict "font" $regular "size" 26 "color" "#535851" "alignx" "right" "x" 1116 "y" 559) -}}
+
+{{- $image := $base.Filter $title $description $address $author -}}
+{{- $preview := resources.Copy "images/social-preview.png" $image -}}
+{{- $preview.Publish -}}

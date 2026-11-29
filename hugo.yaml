@@ -69,6 +69,8 @@ menu:
         icon: rss
 
 params:
+  images:
+    - images/social-preview.png
   description: "Textos sobre software, engenharia de dados e aprendizado técnico."
   links:
     github: "https://github.com/GuilhermeOliveiraL"
