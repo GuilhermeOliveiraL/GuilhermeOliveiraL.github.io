@@ -109,6 +109,7 @@ Pra mim, esse é um dos dados mais interessantes do ponto de vista social: **os 
 
 Por isso, decidimos utilizar o IPVS como variável complementar para o treinamento dos modelos, e também pra avaliá-los em contextos socioeconômicos diferentes.
 
+
 ## Como vamos prever as solicitações?
 
 Decidimos usar três abordagens com níveis diferentes de complexidade, e comparar elas no fim do treinamento.
